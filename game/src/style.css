@@ -1,0 +1,95 @@
+/* BotArena: dark arena theme, system fonts only, no network assets. */
+:root {
+  --bg: #10131c;
+  --panel: #1a1f2e;
+  --panel-2: #222941;
+  --ink: #eef1f8;
+  --muted: #a7b0c6;
+  --accent: #ffb340;
+  --a: #4cc2ff;
+  --b: #ff7a93;
+  --win: #57e6a9;
+  --line: #333c5c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 50% -10%, #26305a 0%, var(--bg) 60%);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: end;
+  justify-content: space-between; padding: 22px 28px 8px;
+}
+h1 { margin: 0; font-size: 40px; letter-spacing: 0.5px; }
+h1::after { content: " ⚔"; color: var(--accent); }
+.tagline { margin: 4px 0 0; color: var(--muted); max-width: 560px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 15px;
+}
+.tab.active { background: var(--accent); color: #1c1503; font-weight: 700; border-color: var(--accent); }
+main { padding: 14px 28px 10px; max-width: 1280px; margin: 0 auto; }
+.screen { display: none; }
+.screen.active { display: block; }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 18px; margin-bottom: 14px;
+}
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.controls label { color: var(--muted); display: flex; gap: 6px; align-items: center; }
+.spacer { flex: 1; }
+select, input, textarea {
+  background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 10px; font-size: 15px;
+}
+textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+button {
+  background: var(--panel-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 16px; cursor: pointer; font-size: 15px;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #1c1503; font-weight: 700; border-color: var(--accent); }
+.seedline {
+  display: flex; flex-wrap: wrap; gap: 26px; align-items: center; color: var(--muted);
+}
+.seedline strong { color: var(--ink); font-size: 19px; }
+.big-seed strong { font-size: 30px; }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+.result { color: var(--win); font-weight: 700; font-size: 18px; }
+.duel-grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px; }
+@media (max-width: 820px) { .duel-grid { grid-template-columns: 1fr; } }
+.bot-card { text-align: center; }
+.bot-card h2 { margin: 2px 0 6px; }
+#arena-card-a h2 { color: var(--a); }
+#arena-card-b h2 { color: var(--b); }
+.bot-card.winner { outline: 3px solid var(--win); }
+.bid-label { color: var(--muted); margin: 8px 0 0; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+.bid { font-size: 64px; font-weight: 800; margin: 0 0 8px; line-height: 1.05; }
+.bar { height: 14px; background: #0c0f18; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.fill { height: 100%; width: 100%; transition: width 0.25s ease; }
+.fill-a { background: var(--a); }
+.fill-b { background: var(--b); }
+.order-card { text-align: center; }
+.order-size { font-size: 44px; font-weight: 800; margin: 6px 0; color: var(--accent); }
+.why { color: var(--muted); min-height: 44px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 6px 9px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--muted); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; }
+td.why-cell { white-space: normal; color: var(--muted); min-width: 260px; }
+tr.current td { background: #2c3a6b; }
+tr.future td { opacity: 0.35; }
+.slider-label { display: block; color: var(--muted); }
+.slider-label input { width: 100%; margin-top: 8px; }
+.replay-detail { font-size: 18px; min-height: 52px; }
+.note { color: var(--muted); }
+.code {
+  background: #0c0f18; border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; overflow-x: auto; font-size: 13.5px;
+}
+#bot-roster li { margin-bottom: 6px; }
+footer { padding: 4px 28px 26px; color: var(--muted); max-width: 1280px; margin: 0 auto; }
